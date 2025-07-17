@@ -4,7 +4,6 @@ import (
 	"clickhouse_api_router/api_request"
 	"clickhouse_api_router/config"
 	"fmt"
-	"os"
 	"time"
 )
 
@@ -37,7 +36,6 @@ func executeSessionRequest() {
 	response, err := api_request.SessionRequest()
 	if err != nil {
 		fmt.Println("AI会话请求失败", err.Error())
-		os.Exit(1)
 	}
 	// 把结果存进全局变量中
 	config.Appconfig.Api.ConversationId = response.ConversationID

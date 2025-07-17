@@ -25,12 +25,7 @@ func NormalRequest(url string, requestBody []byte) (body []byte, err error) {
 		fmt.Println(err.Error())
 	}
 	// 关闭响应
-	defer func(Body io.ReadCloser) {
-		err := Body.Close()
-		if err != nil {
-			fmt.Println(err.Error())
-		}
-	}(resp.Body)
+	defer resp.Body.Close() // 简化 defer 语句
 	// 读取响应
 	body, err = io.ReadAll(resp.Body)
 	fmt.Printf("Status: %d\nResponse: %s\n", resp.StatusCode, string(body))

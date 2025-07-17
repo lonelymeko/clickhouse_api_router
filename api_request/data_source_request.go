@@ -38,7 +38,7 @@ func DataSourceRequest() {
 		log.Fatalf("数据库迁移失败: %v", err)
 	}
 
-	// 1. 获取第一页数据以确定总页数
+	// 获取第一页数据以确定总页数
 	firstPage, err := fetchPageWithRetry(1, url, maxRetries)
 	if err != nil {
 		log.Fatalf("获取第一页数据失败: %v", err)
@@ -53,6 +53,13 @@ func DataSourceRequest() {
 	pages := (total + pageSize - 1) / pageSize // 计算总页数
 	log.Printf("总数据量: %d, 每页大小: %d, 总页数: %d", total, pageSize, pages)
 
+	// 获取重试页码，默认为1
+	retryPage := config.Appconfig.Api.ReTryPage
+	if retryPage < 1 {
+		retryPage = 1
+	}
+	log.Printf("从第%d页开始重新执行", retryPage)
+
 	// 创建数据通道和错误通道
 	dataChan := make(chan model.DataModel, batchSize*2)
 	errorChan := make(chan error, maxWorkers)
@@ -63,23 +70,20 @@ func DataSourceRequest() {
 	go storeData(db, dataChan, errorChan, doneChan)
 
 	// 创建任务通道和结果通道
-	taskChan := make(chan int, min(pages-1, maxQueueSize))
-	resultChan := make(chan model.PageTask, min(pages-1, maxQueueSize))
+	taskChan := make(chan int, min(pages-retryPage+1, maxQueueSize))
+	resultChan := make(chan model.PageTask, min(pages-retryPage+1, maxQueueSize))
 
 	// 启动工作协程
 	var wg sync.WaitGroup
-	workers := min(maxWorkers, pages-1)
+	workers := min(maxWorkers, pages-retryPage+1)
 	for i := 0; i < workers; i++ {
 		wg.Add(1)
 		go worker(taskChan, resultChan, &wg, url)
 	}
 
-	// 先处理第一页数据
-	processPageData(firstPage.Data, dataChan, errorChan)
-
-	// 分发任务（从第2页开始）
+	// 分发任务（从重试页开始）
 	go func() {
-		for page := 2; page <= pages; page++ {
+		for page := retryPage; page <= pages; page++ {
 			taskChan <- page
 		}
 		close(taskChan)

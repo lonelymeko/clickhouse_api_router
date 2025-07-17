@@ -15,6 +15,9 @@ func SessionRequest() (response model.ConversationResponse, err error) {
 	data.DepartmentId = config.Appconfig.Api.DepartmentId
 	requestBody, _ := json.Marshal(data)
 	request, err := NormalRequest(url, requestBody)
+	if err != nil {
+		fmt.Println(err.Error())
+	}
 
 	fmt.Println("会话响应：", string(request))
 

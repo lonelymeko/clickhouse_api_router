@@ -27,6 +27,7 @@ type Config struct {
 		RequestId      string `json:"request_id"`
 		ConversationId string `json:"conversation_id"`
 		SQL            string `json:"sql"`
+		ReTryPage      int    `json:"re_try_page"`
 	}
 }
 
@@ -47,15 +48,4 @@ func InitConfig() *Config {
 	fmt.Println("config.yml文件加载成功")
 	InitDb()
 	return Appconfig
-}
-func (c *Config) GetApiConfig() struct {
-	Token, Cookie, AppId string
-} {
-	return struct {
-		Token, Cookie, AppId string
-	}{
-		c.Api.Token,
-		c.Api.Cookie,
-		c.Api.AppId,
-	}
 }
