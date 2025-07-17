@@ -1,0 +1,144 @@
+{
+	"info": {
+		"_postman_id": "edab50a0-188c-4434-90db-847b646b77ed",
+		"name": "AI",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+	},
+	"item": [
+		{
+			"name": "会话",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer private-x|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIwZTIxNzlmNy1kYWI0LTRhZTktODBiMy04M2ZlOGE2MzVhOTIiLCJzdWIiOiI1QjZCOTdDQjIyMDcwMzQ2RTA1MzBBREFBMTE2MDM0NiIsImFpYmFzZV9wcm9qZWN0X2lkIjoicHJvai1sbjJ5MDd4bTl1YWlscWlvIn0.OCzqWsfQXsqmlMq5aJUJD6dYL2r0N-V0AIrFPtzZkJE",
+						"type": "default"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n \"app_id\": \"0d775a25-8f1a-4b4d-ba7d-f0f6fa41bd9b\",\r\n \"department_id\": \"8ca816b280904096974778bc78022293\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://25.83.75.207:31001/api/ai_apaas/v1/app/conversation",
+					"protocol": "http",
+					"host": [
+						"25",
+						"83",
+						"75",
+						"207"
+					],
+					"port": "31001",
+					"path": [
+						"api",
+						"ai_apaas",
+						"v1",
+						"app",
+						"conversation"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "解析",
+			"request": {
+				"method": "POST",
+				"header": [
+					{
+						"key": "Authorization",
+						"value": "Bearer private-x|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIwZTIxNzlmNy1kYWI0LTRhZTktODBiMy04M2ZlOGE2MzVhOTIiLCJzdWIiOiI1QjZCOTdDQjIyMDcwMzQ2RTA1MzBBREFBMTE2MDM0NiIsImFpYmFzZV9wcm9qZWN0X2lkIjoicHJvai1sbjJ5MDd4bTl1YWlscWlvIn0.OCzqWsfQXsqmlMq5aJUJD6dYL2r0N-V0AIrFPtzZkJE",
+						"type": "default"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"app_id\": \"0d775a25-8f1a-4b4d-ba7d-f0f6fa41bd9b\",\r\n \"query\": \"新疆维吾尔自治区喀什地区麦盖提县吐曼塔勒乡吐曼塔勒村委会吐曼塔勒村道路吐曼塔勒村委会散户区137号\",\r\n \"stream\": false,\r\n \"conversation_id\": \"49e55974-3d76-420c-958f-c26a1f488f55\"\r\n}     ",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://25.83.75.207:31001/api/ai_apaas/v1/app/conversation/runs",
+					"protocol": "http",
+					"host": [
+						"25",
+						"83",
+						"75",
+						"207"
+					],
+					"port": "31001",
+					"path": [
+						"api",
+						"ai_apaas",
+						"v1",
+						"app",
+						"conversation",
+						"runs"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "数据源",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [
+					{
+						"key": "token",
+						"value": "YYEgEITg1CJdFY8M",
+						"type": "default"
+					},
+					{
+						"key": "Cookie",
+						"value": "JSESSIONID=CBE13678136A99198B8179F099DFC208",
+						"type": "default"
+					}
+				],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"dsId\": \"ck\",\r\n\"params\": {\"page\": 1, \"size\": 20},\r\n\"scriptName\": \"联系方式回传\",\r\n\"sql\": \"select EMSS_CUC_ELEC_CONS_CUST_EC_ADDR from ads_emss_cuc_dim_elec_cons_cust_v_df\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://25.83.3.13:32005/api/dq/dev/sql/json",
+					"protocol": "http",
+					"host": [
+						"25",
+						"83",
+						"3",
+						"13"
+					],
+					"port": "32005",
+					"path": [
+						"api",
+						"dq",
+						"dev",
+						"sql",
+						"json"
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

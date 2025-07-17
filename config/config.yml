@@ -1,0 +1,20 @@
+app:
+  name: clickhouse_api_router
+  port: :3000
+
+database:
+  host: localhost
+  port: 3306
+  user: root
+  password: 123456
+  name: clickhouse2mysql
+
+api:
+  Token: xxxx
+  Authorization: Bearer private-x|eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJqdGkiOiIwZTIxNzlmNy1kYWI0LTRhZTktODBiMy04M2ZlOGE2MzVhOTIiLCJzdWIiOiI1QjZCOTdDQjIyMDcwMzQ2RTA1MzBBREFBMTE2MDM0NiIsImFpYmFzZV9wcm9qZWN0X2lkIjoicHJvai1sbjJ5MDd4bTl1YWlscWlvIn0.OCzqWsfQXsqmlMq5aJUJD6dYL2r0N-V0AIrFPtzZkJE
+  Cookie: JSESSIONID=CBE13678136A99198B8179F099DFC208
+  AppId: 0d775a25-8f1a-4b4d-ba7d-f0f6fa41bd9b
+  DepartmentId: 8ca816b280904096974778bc78022293
+  RequestId:
+  ConversationId:
+  SQL: select EMSS_CUC_ELEC_CONS_CUST_EC_ADDR from ads_emss_cuc_dim_elec_cons_cust_v_df

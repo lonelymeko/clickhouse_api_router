@@ -1,0 +1,284 @@
+package api_request
+
+import (
+	"bytes"
+	"clickhouse_api_router/config"
+	"clickhouse_api_router/model"
+	"encoding/json"
+	"fmt"
+	"gorm.io/gorm"
+	"io"
+	"log"
+	"net/http"
+	"sync"
+	"time"
+)
+
+const (
+	batchSize    = 1000             // 每批存储的记录数
+	maxWorkers   = 5                // 最大并发工作协程数
+	maxRetries   = 3                // 最大重试次数
+	maxQueueSize = 100              // 任务队列最大大小
+	timeout      = 30 * time.Second // HTTP请求超时时间
+)
+
+func DataSourceRequest() {
+	if config.Appconfig == nil || config.Appconfig.Api.Token == "" ||
+		config.Appconfig.Api.Cookie == "" || config.Appconfig.Api.AppId == "" {
+		fmt.Println("请输入token和cookie")
+		fmt.Scanln(&config.Appconfig.Api.Token)
+		fmt.Scanln(&config.Appconfig.Api.Cookie)
+	}
+
+	url := "http://25.83.3.13:32005/api/dq/dev/sql/json"
+
+	// 创建数据库连接
+	db := config.GetDB()
+	if err := db.AutoMigrate(&model.DataModel{}); err != nil {
+		log.Fatalf("数据库迁移失败: %v", err)
+	}
+
+	// 1. 获取第一页数据以确定总页数
+	firstPage, err := fetchPageWithRetry(1, url, maxRetries)
+	if err != nil {
+		log.Fatalf("获取第一页数据失败: %v", err)
+	}
+
+	total := firstPage.Total
+	pageSize := firstPage.Size
+	if pageSize == 0 {
+		pageSize = 1000 // 默认每页大小
+	}
+
+	pages := (total + pageSize - 1) / pageSize // 计算总页数
+	log.Printf("总数据量: %d, 每页大小: %d, 总页数: %d", total, pageSize, pages)
+
+	// 创建数据通道和错误通道
+	dataChan := make(chan model.DataModel, batchSize*2)
+	errorChan := make(chan error, maxWorkers)
+	// 创建完成信号通道
+	doneChan := make(chan bool)
+
+	// 启动数据存储协程
+	go storeData(db, dataChan, errorChan, doneChan)
+
+	// 创建任务通道和结果通道
+	taskChan := make(chan int, min(pages-1, maxQueueSize))
+	resultChan := make(chan model.PageTask, min(pages-1, maxQueueSize))
+
+	// 启动工作协程
+	var wg sync.WaitGroup
+	workers := min(maxWorkers, pages-1)
+	for i := 0; i < workers; i++ {
+		wg.Add(1)
+		go worker(taskChan, resultChan, &wg, url)
+	}
+
+	// 先处理第一页数据
+	processPageData(firstPage.Data, dataChan, errorChan)
+
+	// 分发任务（从第2页开始）
+	go func() {
+		for page := 2; page <= pages; page++ {
+			taskChan <- page
+		}
+		close(taskChan)
+	}()
+
+	// 收集结果
+	go func() {
+		for task := range resultChan {
+			if task.Err != nil {
+				errorChan <- fmt.Errorf("第%d页查询失败: %v", task.Page, task.Err)
+			} else {
+				processPageData(task.Response.Data, dataChan, errorChan)
+			}
+		}
+
+		// 所有任务完成后关闭通道
+		wg.Wait()
+		close(resultChan)
+		close(dataChan)
+	}()
+
+	// 错误处理
+	go func() {
+		for err := range errorChan {
+			log.Printf("错误: %v", err)
+		}
+	}()
+
+	// 等待所有数据处理完成
+	<-doneChan
+	log.Println("所有数据处理完成")
+}
+
+// 处理单页数据，发送到数据通道
+func processPageData(data []model.DataModel, dataChan chan<- model.DataModel, errorChan chan<- error) {
+	for _, item := range data {
+		select {
+		case dataChan <- item:
+		case <-time.After(10 * time.Second):
+			errorChan <- fmt.Errorf("数据通道阻塞超时")
+			return
+		}
+	}
+}
+
+// 数据存储协程
+func storeData(db *gorm.DB, dataChan <-chan model.DataModel, errorChan chan<- error, doneChan chan<- bool) {
+	var batch []model.DataModel
+	count := 0
+
+	for item := range dataChan {
+		address, err := ParseRequest(item.Details)
+		if err != nil {
+			errorChan <- fmt.Errorf("解析数据失败: %v", err.Error())
+			continue
+		}
+		item.ChangeAddress = address
+		batch = append(batch, item)
+		count++
+
+		// 达到批次大小时存储
+		if len(batch) >= batchSize {
+			if err := saveBatch(db, batch); err != nil {
+				errorChan <- err
+			} else {
+				log.Printf("已存储 %d 条记录", count)
+			}
+			batch = nil // 清空批次
+		}
+	}
+
+	// 存储剩余数据
+	if len(batch) > 0 {
+		if err := saveBatch(db, batch); err != nil {
+			errorChan <- err
+		} else {
+			log.Printf("最后一批存储 %d 条记录，总计 %d 条", len(batch), count)
+		}
+	}
+
+	doneChan <- true
+}
+
+// 批量保存数据
+func saveBatch(db *gorm.DB, batch []model.DataModel) error {
+	tx := db.Begin()
+	if tx.Error != nil {
+		return tx.Error
+	}
+
+	if err := tx.CreateInBatches(batch, batchSize).Error; err != nil {
+		tx.Rollback()
+		return fmt.Errorf("批量插入失败: %v", err)
+	}
+
+	return tx.Commit().Error
+}
+
+// 带重试机制的获取页面函数
+func fetchPageWithRetry(pageNum int, url string, maxRetries int) (model.PageResponse, error) {
+	var lastErr error
+	for i := 0; i < maxRetries; i++ {
+		response, err := fetchPage(pageNum, url)
+		if err == nil {
+			return response, nil
+		}
+		lastErr = err
+		time.Sleep(time.Second * time.Duration(i+1)) // 指数退避
+	}
+	return model.PageResponse{}, fmt.Errorf("超过最大重试次数(%d): %v", maxRetries, lastErr)
+}
+
+// worker函数和其他辅助函数保持不变...
+func fetchPage(pageNum int, url string) (model.PageResponse, error) {
+	request := model.DataSource{
+		DsId: "ck",
+		Params: struct {
+			Page int `json:"page"`
+			Size int `json:"size"`
+		}{
+			Page: pageNum,
+			Size: 1000,
+		},
+		ScriptName: "联系方式回传",
+		Sql:        config.Appconfig.Api.SQL,
+	}
+
+	requestBody, err := json.Marshal(request)
+	if err != nil {
+		return model.PageResponse{}, fmt.Errorf("JSON编码失败: %v", err)
+	}
+
+	req, err := http.NewRequest("POST", url, bytes.NewBuffer(requestBody))
+	if err != nil {
+		return model.PageResponse{}, fmt.Errorf("创建请求失败: %v", err)
+	}
+
+	// 设置请求头
+	req.Header.Set("token", config.Appconfig.Api.Token)
+	req.Header.Set("cookie", config.Appconfig.Api.Cookie)
+	req.Header.Set("Content-Type", "application/json")
+	req.Header.Set("Accept", "application/json")
+
+	client := &http.Client{Timeout: 30 * time.Second}
+	resp, err := client.Do(req)
+	if err != nil {
+		fmt.Println(err.Error())
+		fmt.Println("尝试重新输入token和cookie：")
+		fmt.Scanln(&config.Appconfig.Api.Token)
+		fmt.Scanln(&config.Appconfig.Api.Cookie)
+		// 重新调用fetchPage
+		fetchPage(pageNum, url)
+	}
+	// 关闭响应体
+	defer resp.Body.Close()
+
+	body, err := io.ReadAll(resp.Body)
+	if err != nil {
+		return model.PageResponse{}, fmt.Errorf("读取响应体失败: %v", err)
+	}
+
+	log.Printf("Status: %d\nResponse: %s\n", resp.StatusCode, string(body))
+
+	if resp.StatusCode != http.StatusOK {
+		return model.PageResponse{}, fmt.Errorf("API返回错误状态码: %d, 响应: %s", resp.StatusCode, string(body))
+	}
+
+	var response model.DataSourceResponse
+	if err := json.Unmarshal(body, &response); err != nil {
+		return model.PageResponse{}, fmt.Errorf("JSON解析失败: %v, 原始响应: %s", err, string(body))
+	}
+
+	// 转换数据格式
+	var data []model.DataModel
+	for i, item := range response.Data.Data {
+		data = append(data, model.DataModel{
+			Name:    fmt.Sprintf("记录-%d", (pageNum-1)*response.Data.Meta.Size+i+1),
+			Details: item.Address, // 假设Address是主要数据
+		})
+	}
+
+	return model.PageResponse{
+		Size:  response.Data.Meta.Size,
+		Total: response.Data.Meta.Total,
+		Page:  pageNum,
+		Data:  data,
+	}, nil
+}
+
+// 工作协程函数
+func worker(tasks <-chan int, results chan<- model.PageTask, wg *sync.WaitGroup, url string) {
+	defer wg.Done()
+
+	for page := range tasks {
+		response, err := fetchPageWithRetry(page, url, 3) // 带重试机制
+		results <- model.PageTask{
+			Page:     page,
+			Response: response,
+			Err:      err,
+		}
+	}
+}

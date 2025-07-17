@@ -1,0 +1,1030 @@
+{
+    "code": 0,
+    "message": "操作成功",
+    "data": {
+        "meta": {
+            "title": "联系方式回传",
+            "total": 15408223,
+            "size": 20,
+            "head": [
+                [
+                    "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR"
+                ]
+            ],
+            "columns": [
+                {
+                    "name": "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR",
+                    "type": "VARCHAR"
+                }
+            ],
+            "param": {
+                "page": 1,
+                "size": 20
+            }
+        },
+        "data": [
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风大街听泉居听泉居1-1-455西北社区13-1-公用"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风大街听泉居听泉居1-1-456西北社区13-2-公用"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风大街听泉居听泉居1-1-457西北社区2-3-公用"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风大街听泉居听泉居1-1-458听泉居小区6-3-公用"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风路听泉居听泉居1-1-459听泉居小区8-1-公用"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风大街听泉居听泉居1-1-460听泉居"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风大街听泉居听泉居1-1-461听泉居小区公用14"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风大街听泉居听泉居1-1-462听泉居小区"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风大街听泉居听泉居1-1-463听泉居小区6-1-公用"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风路听泉居听泉居1-1-464听泉居小区8-2-公用"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风大街听泉居听泉居1-1-4659-1-公用听泉居小区"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风大街听泉居听泉居1-1-466西北社区12-2-公用"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县呼图壁镇西河社区居委会东风大街听泉居听泉居1-1-467西北社区1"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州昌吉市昌吉市北部荒漠生态保护管理站管理区农场生活区一工作区甘漠公路农场生活区散户355号"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区伊犁哈萨克自治州伊宁县喀什乡土地于孜3.4队"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区乌鲁木齐市头屯河区"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区昌吉回族自治州呼图壁县城镇西市南路四季花城小区"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区伊犁哈萨克自治州伊宁县青年农场农四队农三队路083号农四队农三队路"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市墩买里街道办事处友好街社区居委会友好街10-1号"
+            },
+            {
+                "EMSS_CUC_ELEC_CONS_CUST_EC_ADDR": "托里县乌雪特乡达尔布特村委会乌雪特路104号"
+            }
+        ]
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+http://25.83.75.207:31001/api/ai_apaas/v1/app/conversation:
+
+{
+    "request_id": "575d5178-3fd5-4d2a-9510-3293afe13454",
+    "conversation_id": "5363218e-2bba-4459-9b6b-3ccf63472010"
+}
+
+
+
+
+http://25.83.75.207:31001/api/ai_apaas/v1/app/conversation/runs:
+{
+    "request_id": "935e271f-37bc-4985-b3d7-79e82d83e4ef",
+    "date": "2025-07-16T05:02:32Z",
+    "answer": "[新疆维吾尔自治区]/[伊犁哈萨克自治州]/[伊宁市]/[艾兰木巴格街道办事处]/[文苑社区]/[飞机场路]/[无]/[067号]",
+    "conversation_id": "49e55974-3d76-420c-958f-c26a1f488f55",
+    "message_id": "7443e2d6-c627-4c43-bfeb-d9c6e5141ca5",
+    "is_completion": null,
+    "content": [
+        {
+            "result_type": "",
+            "event_code": 0,
+            "event_message": "",
+            "event_type": "thought",
+            "event_id": "0",
+            "event_status": "done",
+            "content_type": "thought",
+            "visible_scope": "",
+            "outputs": {
+                "text": "用户提供的地址信息较为完整，但需要进一步解析和整理，以提取出七层地址信息。使用tag_extraction工具可以准确地从地址串中提取出各级地址信息，并过滤掉冗余信息。"
+            }
+        },
+        {
+            "result_type": "",
+            "event_code": 0,
+            "event_message": "",
+            "event_type": "function_call",
+            "event_id": "1",
+            "event_status": "done",
+            "content_type": "function_call",
+            "visible_scope": "",
+            "outputs": {
+                "text": {
+                    "arguments": {
+                        "query": "新疆维吾尔自治区伊犁哈萨克自治州伊宁市艾兰木巴格街道办事处文苑社区飞机场路067号"
+                    },
+                    "component_code": "TagExtraction",
+                    "component_name": "标签抽取"
+                }
+            },
+            "usage": {
+                "prompt_tokens": 1295,
+                "completion_tokens": 110,
+                "total_tokens": 1405,
+                "name": "DeepSeek-V1-32B-tuili",
+                "type": "plan"
+            }
+        },
+        {
+            "result_type": "",
+            "event_code": 0,
+            "event_message": "",
+            "event_type": "TagExtraction",
+            "event_id": "2",
+            "event_status": "preparing",
+            "content_type": "status",
+            "visible_scope": "",
+            "outputs": {}
+        },
+        {
+            "result_type": "",
+            "event_code": 0,
+            "event_message": "",
+            "event_type": "TagExtraction",
+            "event_id": "3",
+            "event_status": "done",
+            "content_type": "text",
+            "visible_scope": "all",
+            "outputs": {
+                "text": "1. 新疆\n2. 伊犁\n3. 伊宁市\n4. 艾兰木巴格\n5. 文苑社区\n6. 飞机场路\n7. 067号\n8. 维吾尔自治区\n9. 哈萨克自治州\n10. 街道办事处"
+            }
+        },
+        {
+            "result_type": "",
+            "event_code": 0,
+            "event_message": "",
+            "event_type": "TagExtraction",
+            "event_id": "4",
+            "event_status": "success",
+            "content_type": "status",
+            "visible_scope": "",
+            "outputs": {}
+        },
+        {
+            "result_type": "",
+            "event_code": 0,
+            "event_message": "",
+            "event_type": "thought",
+            "event_id": "5",
+            "event_status": "done",
+            "content_type": "thought",
+            "visible_scope": "",
+            "outputs": {
+                "text": "已调用tag_extraction工具，成功提取了地址信息，但需要进一步整理和过滤冗余信息，以符合七层地址信息的输出格式。使用rag_agent工具可以进一步处理和整理这些信息，确保输出的准确性。"
+            }
+        },
+        {
+            "result_type": "",
+            "event_code": 0,
+            "event_message": "",
+            "event_type": "function_call",
+            "event_id": "6",
+            "event_status": "done",
+            "content_type": "function_call",
+            "visible_scope": "",
+            "outputs": {
+                "text": {
+                    "arguments": {
+                        "query": "整理并过滤冗余信息，输出七层地址信息：[新疆维吾尔自治区]/[伊犁哈萨克自治州]/[伊宁市]/[艾兰木巴格街道办事处]/[文苑社区]/[飞机场路]/[无]/[067号]"
+                    },
+                    "component_code": "RAGAgent",
+                    "component_name": "知识问答"
+                }
+            },
+            "usage": {
+                "prompt_tokens": 1572,
+                "completion_tokens": 144,
+                "total_tokens": 1716,
+                "name": "DeepSeek-V1-32B-tuili",
+                "type": "plan"
+            }
+        },
+        {
+            "result_type": "",
+            "event_code": 0,
+            "event_message": "",
+            "event_type": "RAGAgent",
+            "event_id": "7",
+            "event_status": "preparing",
+            "content_type": "status",
+            "visible_scope": "",
+            "outputs": {}
+        },
+        {
+            "result_type": "docsearch_result",
+            "event_code": 0,
+            "event_message": "",
+            "event_type": "RAGAgent",
+            "event_id": "8",
+            "event_status": "running",
+            "content_type": "rag",
+            "visible_scope": "all",
+            "outputs": {
+                "name_cn": "知识问答",
+                "references": [
+                    {
+                        "id": "1",
+                        "content": "地址名称: 艾兰木巴格街道\n地址编码: 654002007\n上级地址编码: 654002\n地址等级: 4",
+                        "type": "engine",
+                        "from": "search_db",
+                        "title": "地址参考库.xlsx",
+                        "icon": "",
+                        "coord": {
+                            "box": [],
+                            "page_num": []
+                        },
+                        "child_chunks": [],
+                        "segment_id": "75ae187d-36fe-4e49-8d08-cc6aa8dbfdcd",
+                        "chunk_id": "75ae187d-36fe-4e49-8d08-cc6aa8dbfdcd",
+                        "document_id": "1a46b3fb-180a-4589-9b1d-77a7cfda6bc2",
+                        "score": 0.5467381477355957,
+                        "document_name": "地址参考库.xlsx",
+                        "dataset_name": "地址库解析2",
+                        "dataset_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "knowledgebase_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "data_source_type": "datatable",
+                        "row_line": [
+                            {
+                                "key": "地址名称",
+                                "index": 1,
+                                "value": "艾兰木巴格街道",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址编码",
+                                "index": 2,
+                                "value": "654002007",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "上级地址编码",
+                                "index": 3,
+                                "value": "654002",
+                                "enable_indexing": false,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址等级",
+                                "index": 4,
+                                "value": "4",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            }
+                        ],
+                        "original_chunk_id": null,
+                        "original_chunk_offset": 0,
+                        "is_virtual_chunk": false,
+                        "meta": {
+                            "para_type": "text",
+                            "para_format": "txt",
+                            "chart_img": []
+                        }
+                    },
+                    {
+                        "id": "2",
+                        "content": "地址名称: 伊宁市伊水社区\n地址编码: 7SgN44K674A3zPBJ\n上级地址编码: 654002404005_road\n地址等级: 7",
+                        "type": "engine",
+                        "from": "search_db",
+                        "title": "地址参考库.xlsx",
+                        "icon": "",
+                        "coord": {
+                            "box": [],
+                            "page_num": []
+                        },
+                        "child_chunks": [],
+                        "segment_id": "d67b2056-8ed0-46d6-b57e-94dac1d4a9b6",
+                        "chunk_id": "d67b2056-8ed0-46d6-b57e-94dac1d4a9b6",
+                        "document_id": "1a46b3fb-180a-4589-9b1d-77a7cfda6bc2",
+                        "score": 0.5315437316894531,
+                        "document_name": "地址参考库.xlsx",
+                        "dataset_name": "地址库解析2",
+                        "dataset_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "knowledgebase_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "data_source_type": "datatable",
+                        "row_line": [
+                            {
+                                "key": "地址名称",
+                                "index": 1,
+                                "value": "伊宁市伊水社区",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址编码",
+                                "index": 2,
+                                "value": "7SgN44K674A3zPBJ",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "上级地址编码",
+                                "index": 3,
+                                "value": "654002404005_road",
+                                "enable_indexing": false,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址等级",
+                                "index": 4,
+                                "value": "7",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            }
+                        ],
+                        "original_chunk_id": null,
+                        "original_chunk_offset": 0,
+                        "is_virtual_chunk": false,
+                        "meta": {
+                            "para_type": "text",
+                            "para_format": "txt",
+                            "chart_img": []
+                        }
+                    },
+                    {
+                        "id": "3",
+                        "content": "地址名称: 伊宁社区\n地址编码: 7SgN44LA5203Fspq\n上级地址编码: 6SgN44LA5203Vo56\n地址等级: 7",
+                        "type": "engine",
+                        "from": "search_db",
+                        "title": "地址参考库.xlsx",
+                        "icon": "",
+                        "coord": {
+                            "box": [],
+                            "page_num": []
+                        },
+                        "child_chunks": [],
+                        "segment_id": "ad0f4b5e-9080-4d18-8d93-90a3a1c3be5b",
+                        "chunk_id": "ad0f4b5e-9080-4d18-8d93-90a3a1c3be5b",
+                        "document_id": "1a46b3fb-180a-4589-9b1d-77a7cfda6bc2",
+                        "score": 0.5314221382141113,
+                        "document_name": "地址参考库.xlsx",
+                        "dataset_name": "地址库解析2",
+                        "dataset_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "knowledgebase_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "data_source_type": "datatable",
+                        "row_line": [
+                            {
+                                "key": "地址名称",
+                                "index": 1,
+                                "value": "伊宁社区",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址编码",
+                                "index": 2,
+                                "value": "7SgN44LA5203Fspq",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "上级地址编码",
+                                "index": 3,
+                                "value": "6SgN44LA5203Vo56",
+                                "enable_indexing": false,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址等级",
+                                "index": 4,
+                                "value": "7",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            }
+                        ],
+                        "original_chunk_id": null,
+                        "original_chunk_offset": 0,
+                        "is_virtual_chunk": false,
+                        "meta": {
+                            "para_type": "text",
+                            "para_format": "txt",
+                            "chart_img": []
+                        }
+                    },
+                    {
+                        "id": "4",
+                        "content": "地址名称: 伊宁路社区\n地址编码: 7SgN45L3047072bK\n上级地址编码: 6SgN45L30460B7jA\n地址等级: 7",
+                        "type": "engine",
+                        "from": "search_db",
+                        "title": "地址参考库.xlsx",
+                        "icon": "",
+                        "coord": {
+                            "box": [],
+                            "page_num": []
+                        },
+                        "child_chunks": [],
+                        "segment_id": "9cadd2bf-ca4a-4a1b-90ea-bc65df02926f",
+                        "chunk_id": "9cadd2bf-ca4a-4a1b-90ea-bc65df02926f",
+                        "document_id": "1a46b3fb-180a-4589-9b1d-77a7cfda6bc2",
+                        "score": 0.5280619263648987,
+                        "document_name": "地址参考库.xlsx",
+                        "dataset_name": "地址库解析2",
+                        "dataset_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "knowledgebase_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "data_source_type": "datatable",
+                        "row_line": [
+                            {
+                                "key": "地址名称",
+                                "index": 1,
+                                "value": "伊宁路社区",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址编码",
+                                "index": 2,
+                                "value": "7SgN45L3047072bK",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "上级地址编码",
+                                "index": 3,
+                                "value": "6SgN45L30460B7jA",
+                                "enable_indexing": false,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址等级",
+                                "index": 4,
+                                "value": "7",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            }
+                        ],
+                        "original_chunk_id": null,
+                        "original_chunk_offset": 0,
+                        "is_virtual_chunk": false,
+                        "meta": {
+                            "para_type": "text",
+                            "para_format": "txt",
+                            "chart_img": []
+                        }
+                    },
+                    {
+                        "id": "5",
+                        "content": "地址名称: 伊犁哈萨克自治州\n地址编码: 654000\n上级地址编码: 650000\n地址等级: 2",
+                        "type": "engine",
+                        "from": "search_db",
+                        "title": "地址参考库.xlsx",
+                        "icon": "",
+                        "coord": {
+                            "box": [],
+                            "page_num": []
+                        },
+                        "child_chunks": [],
+                        "segment_id": "2f437935-5741-446d-ab76-a8bff656b8c6",
+                        "chunk_id": "2f437935-5741-446d-ab76-a8bff656b8c6",
+                        "document_id": "1a46b3fb-180a-4589-9b1d-77a7cfda6bc2",
+                        "score": 0.520922839641571,
+                        "document_name": "地址参考库.xlsx",
+                        "dataset_name": "地址库解析2",
+                        "dataset_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "knowledgebase_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "data_source_type": "datatable",
+                        "row_line": [
+                            {
+                                "key": "地址名称",
+                                "index": 1,
+                                "value": "伊犁哈萨克自治州",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址编码",
+                                "index": 2,
+                                "value": "654000",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "上级地址编码",
+                                "index": 3,
+                                "value": "650000",
+                                "enable_indexing": false,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址等级",
+                                "index": 4,
+                                "value": "2",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            }
+                        ],
+                        "original_chunk_id": null,
+                        "original_chunk_offset": 0,
+                        "is_virtual_chunk": false,
+                        "meta": {
+                            "para_type": "text",
+                            "para_format": "txt",
+                            "chart_img": []
+                        }
+                    },
+                    {
+                        "id": "6",
+                        "content": "地址名称: 伊宁市伊水街道伊兴社区\n地址编码: 7SgN44K674D21pUl\n上级地址编码: 6SgN44K67502756v\n地址等级: 7",
+                        "type": "engine",
+                        "from": "search_db",
+                        "title": "地址参考库.xlsx",
+                        "icon": "",
+                        "coord": {
+                            "box": [],
+                            "page_num": []
+                        },
+                        "child_chunks": [],
+                        "segment_id": "0fc13da5-0bba-48c8-a384-177575e23945",
+                        "chunk_id": "0fc13da5-0bba-48c8-a384-177575e23945",
+                        "document_id": "1a46b3fb-180a-4589-9b1d-77a7cfda6bc2",
+                        "score": 0.5165040493011475,
+                        "document_name": "地址参考库.xlsx",
+                        "dataset_name": "地址库解析2",
+                        "dataset_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "knowledgebase_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "data_source_type": "datatable",
+                        "row_line": [
+                            {
+                                "key": "地址名称",
+                                "index": 1,
+                                "value": "伊宁市伊水街道伊兴社区",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址编码",
+                                "index": 2,
+                                "value": "7SgN44K674D21pUl",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "上级地址编码",
+                                "index": 3,
+                                "value": "6SgN44K67502756v",
+                                "enable_indexing": false,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址等级",
+                                "index": 4,
+                                "value": "7",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            }
+                        ],
+                        "original_chunk_id": null,
+                        "original_chunk_offset": 0,
+                        "is_virtual_chunk": false,
+                        "meta": {
+                            "para_type": "text",
+                            "para_format": "txt",
+                            "chart_img": []
+                        }
+                    }
+                ],
+                "text": ""
+            }
+        },
+        {
+            "result_type": "docsearch_result",
+            "event_code": 0,
+            "event_message": "",
+            "event_type": "RAGAgent",
+            "event_id": "8",
+            "event_status": "running",
+            "content_type": "rag",
+            "visible_scope": "all",
+            "outputs": {
+                "name_cn": "知识问答",
+                "references": [
+                    {
+                        "id": "1",
+                        "content": "地址名称: 艾兰木巴格街道\n地址编码: 654002007\n上级地址编码: 654002\n地址等级: 4",
+                        "type": "engine",
+                        "from": "search_db",
+                        "title": "地址参考库.xlsx",
+                        "icon": "",
+                        "coord": {
+                            "box": [],
+                            "page_num": []
+                        },
+                        "child_chunks": [],
+                        "segment_id": "75ae187d-36fe-4e49-8d08-cc6aa8dbfdcd",
+                        "chunk_id": "75ae187d-36fe-4e49-8d08-cc6aa8dbfdcd",
+                        "document_id": "1a46b3fb-180a-4589-9b1d-77a7cfda6bc2",
+                        "score": 0.5467381477355957,
+                        "document_name": "地址参考库.xlsx",
+                        "dataset_name": "地址库解析2",
+                        "dataset_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "knowledgebase_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "data_source_type": "datatable",
+                        "row_line": [
+                            {
+                                "key": "地址名称",
+                                "index": 1,
+                                "value": "艾兰木巴格街道",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址编码",
+                                "index": 2,
+                                "value": "654002007",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "上级地址编码",
+                                "index": 3,
+                                "value": "654002",
+                                "enable_indexing": false,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址等级",
+                                "index": 4,
+                                "value": "4",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            }
+                        ],
+                        "original_chunk_id": null,
+                        "original_chunk_offset": 0,
+                        "is_virtual_chunk": false,
+                        "meta": {
+                            "para_type": "text",
+                            "para_format": "txt",
+                            "chart_img": []
+                        }
+                    },
+                    {
+                        "id": "2",
+                        "content": "地址名称: 伊宁市伊水社区\n地址编码: 7SgN44K674A3zPBJ\n上级地址编码: 654002404005_road\n地址等级: 7",
+                        "type": "engine",
+                        "from": "search_db",
+                        "title": "地址参考库.xlsx",
+                        "icon": "",
+                        "coord": {
+                            "box": [],
+                            "page_num": []
+                        },
+                        "child_chunks": [],
+                        "segment_id": "d67b2056-8ed0-46d6-b57e-94dac1d4a9b6",
+                        "chunk_id": "d67b2056-8ed0-46d6-b57e-94dac1d4a9b6",
+                        "document_id": "1a46b3fb-180a-4589-9b1d-77a7cfda6bc2",
+                        "score": 0.5315437316894531,
+                        "document_name": "地址参考库.xlsx",
+                        "dataset_name": "地址库解析2",
+                        "dataset_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "knowledgebase_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "data_source_type": "datatable",
+                        "row_line": [
+                            {
+                                "key": "地址名称",
+                                "index": 1,
+                                "value": "伊宁市伊水社区",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址编码",
+                                "index": 2,
+                                "value": "7SgN44K674A3zPBJ",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "上级地址编码",
+                                "index": 3,
+                                "value": "654002404005_road",
+                                "enable_indexing": false,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址等级",
+                                "index": 4,
+                                "value": "7",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            }
+                        ],
+                        "original_chunk_id": null,
+                        "original_chunk_offset": 0,
+                        "is_virtual_chunk": false,
+                        "meta": {
+                            "para_type": "text",
+                            "para_format": "txt",
+                            "chart_img": []
+                        }
+                    },
+                    {
+                        "id": "3",
+                        "content": "地址名称: 伊宁社区\n地址编码: 7SgN44LA5203Fspq\n上级地址编码: 6SgN44LA5203Vo56\n地址等级: 7",
+                        "type": "engine",
+                        "from": "search_db",
+                        "title": "地址参考库.xlsx",
+                        "icon": "",
+                        "coord": {
+                            "box": [],
+                            "page_num": []
+                        },
+                        "child_chunks": [],
+                        "segment_id": "ad0f4b5e-9080-4d18-8d93-90a3a1c3be5b",
+                        "chunk_id": "ad0f4b5e-9080-4d18-8d93-90a3a1c3be5b",
+                        "document_id": "1a46b3fb-180a-4589-9b1d-77a7cfda6bc2",
+                        "score": 0.5314221382141113,
+                        "document_name": "地址参考库.xlsx",
+                        "dataset_name": "地址库解析2",
+                        "dataset_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "knowledgebase_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "data_source_type": "datatable",
+                        "row_line": [
+                            {
+                                "key": "地址名称",
+                                "index": 1,
+                                "value": "伊宁社区",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址编码",
+                                "index": 2,
+                                "value": "7SgN44LA5203Fspq",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "上级地址编码",
+                                "index": 3,
+                                "value": "6SgN44LA5203Vo56",
+                                "enable_indexing": false,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址等级",
+                                "index": 4,
+                                "value": "7",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            }
+                        ],
+                        "original_chunk_id": null,
+                        "original_chunk_offset": 0,
+                        "is_virtual_chunk": false,
+                        "meta": {
+                            "para_type": "text",
+                            "para_format": "txt",
+                            "chart_img": []
+                        }
+                    },
+                    {
+                        "id": "4",
+                        "content": "地址名称: 伊宁路社区\n地址编码: 7SgN45L3047072bK\n上级地址编码: 6SgN45L30460B7jA\n地址等级: 7",
+                        "type": "engine",
+                        "from": "search_db",
+                        "title": "地址参考库.xlsx",
+                        "icon": "",
+                        "coord": {
+                            "box": [],
+                            "page_num": []
+                        },
+                        "child_chunks": [],
+                        "segment_id": "9cadd2bf-ca4a-4a1b-90ea-bc65df02926f",
+                        "chunk_id": "9cadd2bf-ca4a-4a1b-90ea-bc65df02926f",
+                        "document_id": "1a46b3fb-180a-4589-9b1d-77a7cfda6bc2",
+                        "score": 0.5280619263648987,
+                        "document_name": "地址参考库.xlsx",
+                        "dataset_name": "地址库解析2",
+                        "dataset_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "knowledgebase_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "data_source_type": "datatable",
+                        "row_line": [
+                            {
+                                "key": "地址名称",
+                                "index": 1,
+                                "value": "伊宁路社区",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址编码",
+                                "index": 2,
+                                "value": "7SgN45L3047072bK",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "上级地址编码",
+                                "index": 3,
+                                "value": "6SgN45L30460B7jA",
+                                "enable_indexing": false,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址等级",
+                                "index": 4,
+                                "value": "7",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            }
+                        ],
+                        "original_chunk_id": null,
+                        "original_chunk_offset": 0,
+                        "is_virtual_chunk": false,
+                        "meta": {
+                            "para_type": "text",
+                            "para_format": "txt",
+                            "chart_img": []
+                        }
+                    },
+                    {
+                        "id": "5",
+                        "content": "地址名称: 伊犁哈萨克自治州\n地址编码: 654000\n上级地址编码: 650000\n地址等级: 2",
+                        "type": "engine",
+                        "from": "search_db",
+                        "title": "地址参考库.xlsx",
+                        "icon": "",
+                        "coord": {
+                            "box": [],
+                            "page_num": []
+                        },
+                        "child_chunks": [],
+                        "segment_id": "2f437935-5741-446d-ab76-a8bff656b8c6",
+                        "chunk_id": "2f437935-5741-446d-ab76-a8bff656b8c6",
+                        "document_id": "1a46b3fb-180a-4589-9b1d-77a7cfda6bc2",
+                        "score": 0.520922839641571,
+                        "document_name": "地址参考库.xlsx",
+                        "dataset_name": "地址库解析2",
+                        "dataset_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "knowledgebase_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "data_source_type": "datatable",
+                        "row_line": [
+                            {
+                                "key": "地址名称",
+                                "index": 1,
+                                "value": "伊犁哈萨克自治州",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址编码",
+                                "index": 2,
+                                "value": "654000",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "上级地址编码",
+                                "index": 3,
+                                "value": "650000",
+                                "enable_indexing": false,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址等级",
+                                "index": 4,
+                                "value": "2",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            }
+                        ],
+                        "original_chunk_id": null,
+                        "original_chunk_offset": 0,
+                        "is_virtual_chunk": false,
+                        "meta": {
+                            "para_type": "text",
+                            "para_format": "txt",
+                            "chart_img": []
+                        }
+                    },
+                    {
+                        "id": "6",
+                        "content": "地址名称: 伊宁市伊水街道伊兴社区\n地址编码: 7SgN44K674D21pUl\n上级地址编码: 6SgN44K67502756v\n地址等级: 7",
+                        "type": "engine",
+                        "from": "search_db",
+                        "title": "地址参考库.xlsx",
+                        "icon": "",
+                        "coord": {
+                            "box": [],
+                            "page_num": []
+                        },
+                        "child_chunks": [],
+                        "segment_id": "0fc13da5-0bba-48c8-a384-177575e23945",
+                        "chunk_id": "0fc13da5-0bba-48c8-a384-177575e23945",
+                        "document_id": "1a46b3fb-180a-4589-9b1d-77a7cfda6bc2",
+                        "score": 0.5165040493011475,
+                        "document_name": "地址参考库.xlsx",
+                        "dataset_name": "地址库解析2",
+                        "dataset_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "knowledgebase_id": "18d7bd28-b415-47b5-975d-c0d1d2e6f931",
+                        "data_source_type": "datatable",
+                        "row_line": [
+                            {
+                                "key": "地址名称",
+                                "index": 1,
+                                "value": "伊宁市伊水街道伊兴社区",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址编码",
+                                "index": 2,
+                                "value": "7SgN44K674D21pUl",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "上级地址编码",
+                                "index": 3,
+                                "value": "6SgN44K67502756v",
+                                "enable_indexing": false,
+                                "enable_response": true
+                            },
+                            {
+                                "key": "地址等级",
+                                "index": 4,
+                                "value": "7",
+                                "enable_indexing": true,
+                                "enable_response": true
+                            }
+                        ],
+                        "original_chunk_id": null,
+                        "original_chunk_offset": 0,
+                        "is_virtual_chunk": false,
+                        "meta": {
+                            "para_type": "text",
+                            "para_format": "txt",
+                            "chart_img": []
+                        }
+                    }
+                ],
+                "text": ""
+            }
+        },
+        {
+            "result_type": "docsearch_result",
+            "event_code": 0,
+            "event_message": "",
+            "event_type": "RAGAgent",
+            "event_id": "8",
+            "event_status": "done",
+            "content_type": "rag",
+            "visible_scope": "all",
+            "outputs": {
+                "name_cn": "知识问答",
+                "text": "[新疆维吾尔自治区]/[伊犁哈萨克自治州]/[伊宁市]/[艾兰木巴格街道办事处]/[文苑社区]/[飞机场路]/[无]/[067号]^[1][5]^",
+                "references": []
+            },
+            "usage": {
+                "prompt_tokens": 1330,
+                "completion_tokens": 55,
+                "total_tokens": 1385,
+                "name": "DeepSeek-V1-32B-tuili",
+                "type": "chat"
+            }
+        },
+        {
+            "result_type": "",
+            "event_code": 0,
+            "event_message": "",
+            "event_type": "RAGAgent",
+            "event_id": "9",
+            "event_status": "success",
+            "content_type": "status",
+            "visible_scope": "",
+            "outputs": {}
+        }
+    ]
+}
