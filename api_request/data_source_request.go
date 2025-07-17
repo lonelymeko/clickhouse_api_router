@@ -234,7 +234,12 @@ func fetchPage(pageNum int, url string) (model.PageResponse, error) {
 		fetchPage(pageNum, url)
 	}
 	// 关闭响应体
-	defer resp.Body.Close()
+	defer func(Body io.ReadCloser) {
+		err := Body.Close()
+		if err != nil {
+			fmt.Println(err.Error())
+		}
+	}(resp.Body)
 
 	body, err := io.ReadAll(resp.Body)
 	if err != nil {
@@ -242,9 +247,8 @@ func fetchPage(pageNum int, url string) (model.PageResponse, error) {
 	}
 
 	log.Printf("Status: %d\nResponse: %s\n", resp.StatusCode, string(body))
-
 	if resp.StatusCode != http.StatusOK {
-		return model.PageResponse{}, fmt.Errorf("API返回错误状态码: %d, 响应: %s", resp.StatusCode, string(body))
+		fmt.Printf("API返回错误状态码: %d, 响应: %s", resp.StatusCode, string(body))
 	}
 
 	var response model.DataSourceResponse
