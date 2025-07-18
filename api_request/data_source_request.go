@@ -10,19 +10,59 @@ import (
 	"io"
 	"log"
 	"net/http"
+	"os"
+	"os/signal"
+	"strconv"
+	"strings"
 	"sync"
+	"syscall"
 	"time"
 )
 
 const (
-	batchSize    = 1000             // 每批存储的记录数
+	batchSize    = 10               // 修改：每批存储的记录数从1000改为10
 	maxWorkers   = 5                // 最大并发工作协程数
 	maxRetries   = 3                // 最大重试次数
 	maxQueueSize = 100              // 任务队列最大大小
-	timeout      = 30 * time.Second // HTTP请求超时时间
+	timeout      = 30 * time.Second // 请求超时时间
 )
 
 func DataSourceRequest() {
+	// 初始化页码日志文件
+	pageLogFile := config.Appconfig.Api.PageLogFile
+	if pageLogFile == "" {
+		pageLogFile = "./config/page.log"
+	}
+
+	// 恢复上次的页码
+	retryPage := loadLastPage(pageLogFile)
+	if retryPage == 0 {
+		retryPage = config.Appconfig.Api.ReTryPage
+		if retryPage < 1 {
+			retryPage = 1
+		}
+	}
+	log.Printf("从第%d页开始重新执行", retryPage)
+
+	// 创建信号通道捕获中断
+	interruptChan := make(chan os.Signal, 1)
+	signal.Notify(interruptChan, os.Interrupt, syscall.SIGTERM)
+
+	// 使用defer确保程序退出时保存当前页码
+	defer func() {
+		if r := recover(); r != nil {
+			log.Printf("程序发生panic: %v", r)
+			saveCurrentPage(pageLogFile, retryPage)
+		}
+	}()
+
+	// 在goroutine中监听中断信号
+	go func() {
+		<-interruptChan
+		saveCurrentPage(pageLogFile, retryPage)
+		os.Exit(1)
+	}()
+
 	if config.Appconfig == nil || config.Appconfig.Api.Token == "" ||
 		config.Appconfig.Api.Cookie == "" || config.Appconfig.Api.AppId == "" {
 		fmt.Println("请输入token和cookie")
@@ -47,18 +87,11 @@ func DataSourceRequest() {
 	total := firstPage.Total
 	pageSize := firstPage.Size
 	if pageSize == 0 {
-		pageSize = 1000 // 默认每页大小
+		pageSize = 10 // 默认每页大小
 	}
 
 	pages := (total + pageSize - 1) / pageSize // 计算总页数
 	log.Printf("总数据量: %d, 每页大小: %d, 总页数: %d", total, pageSize, pages)
-
-	// 获取重试页码，默认为1
-	retryPage := config.Appconfig.Api.ReTryPage
-	if retryPage < 1 {
-		retryPage = 1
-	}
-	log.Printf("从第%d页开始重新执行", retryPage)
 
 	// 创建数据通道和错误通道
 	dataChan := make(chan model.DataModel, batchSize*2)
@@ -81,9 +114,10 @@ func DataSourceRequest() {
 		go worker(taskChan, resultChan, &wg, url)
 	}
 
-	// 分发任务（从重试页开始）
+	// 修改任务分发循环，更新当前页码
 	go func() {
 		for page := retryPage; page <= pages; page++ {
+			retryPage = page // 更新当前页码
 			taskChan <- page
 		}
 		close(taskChan)
@@ -120,11 +154,24 @@ func DataSourceRequest() {
 // 处理单页数据，发送到数据通道
 func processPageData(data []model.DataModel, dataChan chan<- model.DataModel, errorChan chan<- error) {
 	for _, item := range data {
-		select {
-		case dataChan <- item:
-		case <-time.After(10 * time.Second):
-			errorChan <- fmt.Errorf("数据通道阻塞超时")
-			return
+		retryCount := 0
+		sendSuccess := false
+
+		// 重试5次发送数据
+		for retryCount < 5 && !sendSuccess {
+			select {
+			case dataChan <- item:
+				sendSuccess = true
+			case <-time.After(timeout):
+				retryCount++
+				if retryCount < 5 {
+					errorChan <- fmt.Errorf("数据通道阻塞超时，正在进行第%d次重试", retryCount)
+				}
+			}
+		}
+
+		if !sendSuccess {
+			errorChan <- fmt.Errorf("数据发送失败，已超过最大重试次数(5次): %v", item)
 		}
 	}
 }
@@ -135,7 +182,7 @@ func storeData(db *gorm.DB, dataChan <-chan model.DataModel, errorChan chan<- er
 	count := 0
 
 	for item := range dataChan {
-		address, err := ParseRequest(item.Details)
+		address, err := TestParseRequest()
 		if err != nil {
 			errorChan <- fmt.Errorf("解析数据失败: %v", err.Error())
 			continue
@@ -174,7 +221,7 @@ func saveBatch(db *gorm.DB, batch []model.DataModel) error {
 		return tx.Error
 	}
 
-	if err := tx.CreateInBatches(batch, batchSize).Error; err != nil {
+	if err := tx.CreateInBatches(batch, batchSize).Error; err != nil { // 这里会自动使用修改后的batchSize值
 		tx.Rollback()
 		return fmt.Errorf("批量插入失败: %v", err)
 	}
@@ -205,7 +252,7 @@ func fetchPage(pageNum int, url string) (model.PageResponse, error) {
 			Size int `json:"size"`
 		}{
 			Page: pageNum,
-			Size: 1000,
+			Size: 10,
 		},
 		ScriptName: "联系方式回传",
 		Sql:        config.Appconfig.Api.SQL,
@@ -289,4 +336,23 @@ func worker(tasks <-chan int, results chan<- model.PageTask, wg *sync.WaitGroup,
 			Err:      err,
 		}
 	}
+}
+
+// 新增函数：保存当前页码
+func saveCurrentPage(logFile string, page int) error {
+	data := []byte(fmt.Sprintf("%d", page))
+	return os.WriteFile(logFile, data, 0644)
+}
+
+// 新增函数：加载上次保存的页码
+func loadLastPage(logFile string) int {
+	data, err := os.ReadFile(logFile)
+	if err != nil {
+		return 0
+	}
+	page, err := strconv.Atoi(strings.TrimSpace(string(data)))
+	if err != nil {
+		return 0
+	}
+	return page
 }

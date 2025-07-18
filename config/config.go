@@ -28,6 +28,7 @@ type Config struct {
 		ConversationId string `json:"conversation_id"`
 		SQL            string `json:"sql"`
 		ReTryPage      int    `json:"re_try_page"`
+		PageLogFile    string `json:"page_log_file"`
 	}
 }
 

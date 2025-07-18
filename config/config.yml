@@ -19,3 +19,4 @@ api:
   ConversationId:
   SQL: select EMSS_CUC_ELEC_CONS_CUST_EC_ADDR from ads_emss_cuc_dim_elec_cons_cust_v_df
   ReTryPage: 1
+  PageLogFile: ./config/page.log  # 新增页码日志文件路径
