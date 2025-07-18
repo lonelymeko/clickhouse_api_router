@@ -17,6 +17,7 @@ func InitDb() {
 		fmt.Scanln(&Appconfig.Database.Password)
 		fmt.Scanln(&Appconfig.Database.Name)
 		InitDb()
+		return
 	}
 	sqlDB, err := db.DB()
 	if err != nil {
