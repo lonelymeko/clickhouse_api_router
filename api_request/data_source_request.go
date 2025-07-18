@@ -13,7 +13,6 @@ import (
 	"os"
 	"os/signal"
 	"strconv"
-	"strings"
 	"sync"
 	"syscall"
 	"time"
@@ -356,24 +355,9 @@ func getLastPageFromDB(db *gorm.DB) int {
 		log.Printf("获取最新页码失败，从第一页开始: %v", err)
 		lastPage = 1
 	}
+	if lastPage > 5 {
+		//因为启动了5个协程存进数据库，所以这里减4更保险
+		lastPage -= 4
+	}
 	return lastPage
-}
-
-// 新增函数：保存当前页码
-func saveCurrentPage(logFile string, page int) error {
-	data := []byte(fmt.Sprintf("%d", page))
-	return os.WriteFile(logFile, data, 0644)
-}
-
-// 新增函数：加载上次保存的页码
-func loadLastPage(logFile string) int {
-	data, err := os.ReadFile(logFile)
-	if err != nil {
-		return 0
-	}
-	page, err := strconv.Atoi(strings.TrimSpace(string(data)))
-	if err != nil {
-		return 0
-	}
-	return page
 }
