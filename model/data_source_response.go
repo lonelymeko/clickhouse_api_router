@@ -11,7 +11,8 @@ type DataSourceResponse struct {
 		} `json:"meta"`
 		Data []struct {
 			//TODO Address转换的json需根据实际情况修改，建议在yml把SQL字段取个别名address，然后这里也改成address
-			Address string `json:"EMSS_CUC_ELEC_CONS_CUST_EC_ADDR"`
+			Address string `json:"address"`
+			UserId  string `json:"user_id"`
 		} `json:"data"`
 	} `json:"data"`
 }
@@ -35,6 +36,8 @@ type PageResponse struct {
 type DataModel struct {
 	ID            uint   `json:"id" gorm:"primaryKey"`
 	Name          string `json:"name"`
+	UserId        string `json:"user_id"`
 	Details       string `json:"details"`
 	ChangeAddress string `json:"change_address"`
+	CurrentPage   int    `json:"current_page"`
 }

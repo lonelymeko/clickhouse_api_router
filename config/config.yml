@@ -7,7 +7,7 @@ database:
   port: 3306
   user: root
   password: 123456
-  name: clickhouse2mysql
+  name: ffgg
 
 api:
   Token:
@@ -17,6 +17,5 @@ api:
   DepartmentId: 8ca816b280904096974778bc78022293
   RequestId:
   ConversationId:
-  SQL: select EMSS_CUC_ELEC_CONS_CUST_EC_ADDR from ads_emss_cuc_dim_elec_cons_cust_v_df
-  ReTryPage: 1
-  PageLogFile: ./config/page.log  # 新增页码日志文件路径
+  SQL:
+  PageLogFile: ./config/page.log  # 保留但不再使用

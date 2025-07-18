@@ -4,6 +4,7 @@
     <inspection_tool class="GoDfaErrorMayBeNotNil" enabled="true" level="WARNING" enabled_by_default="true">
       <functions>
         <function importPath="net/http" name="NewRequest" />
+        <function importPath="clickhouse_api_router/api_request" name="SessionRequest" />
       </functions>
       <methods>
         <method importPath="net/http" receiver="*Client" name="Do" />

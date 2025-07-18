@@ -24,25 +24,35 @@ const (
 	maxWorkers   = 5                // 最大并发工作协程数
 	maxRetries   = 3                // 最大重试次数
 	maxQueueSize = 100              // 任务队列最大大小
-	timeout      = 30 * time.Second // 请求超时时间
+	timeout      = 60 * time.Second // 请求超时时间
 )
 
 func DataSourceRequest() {
-	// 初始化页码日志文件
-	pageLogFile := config.Appconfig.Api.PageLogFile
-	if pageLogFile == "" {
-		pageLogFile = "./config/page.log"
+	// 创建数据库连接
+	db := config.GetDB()
+	if err := db.AutoMigrate(&model.DataModel{}); err != nil {
+		log.Fatalf("数据库迁移失败: %v", err)
 	}
 
-	// 恢复上次的页码
-	retryPage := loadLastPage(pageLogFile)
-	if retryPage == 0 {
-		retryPage = config.Appconfig.Api.ReTryPage
-		if retryPage < 1 {
-			retryPage = 1
+	// 添加控制台输入页码功能
+	var lastPage int
+	fmt.Println("请输入要开始的页码(直接回车将从数据库获取最新页码):")
+	var input string
+	fmt.Scanln(&input)
+
+	if input != "" {
+		// 尝试解析用户输入的页码
+		var err error
+		lastPage, err = strconv.Atoi(input)
+		if err != nil || lastPage < 1 {
+			log.Printf("无效的页码输入，从数据库获取最新页码")
+			lastPage = getLastPageFromDB(db)
 		}
+	} else {
+		// 从数据库获取最新页码
+		lastPage = getLastPageFromDB(db)
 	}
-	log.Printf("从第%d页开始重新执行", retryPage)
+	log.Printf("从第%d页开始执行", lastPage)
 
 	// 创建信号通道捕获中断
 	interruptChan := make(chan os.Signal, 1)
@@ -52,14 +62,12 @@ func DataSourceRequest() {
 	defer func() {
 		if r := recover(); r != nil {
 			log.Printf("程序发生panic: %v", r)
-			saveCurrentPage(pageLogFile, retryPage)
 		}
 	}()
 
 	// 在goroutine中监听中断信号
 	go func() {
 		<-interruptChan
-		saveCurrentPage(pageLogFile, retryPage)
 		os.Exit(1)
 	}()
 
@@ -68,15 +76,11 @@ func DataSourceRequest() {
 		fmt.Println("请输入token和cookie")
 		fmt.Scanln(&config.Appconfig.Api.Token)
 		fmt.Scanln(&config.Appconfig.Api.Cookie)
+		DataSourceRequest()
+		return
 	}
 
 	url := "http://25.83.3.13:32005/api/dq/dev/sql/json"
-
-	// 创建数据库连接
-	db := config.GetDB()
-	if err := db.AutoMigrate(&model.DataModel{}); err != nil {
-		log.Fatalf("数据库迁移失败: %v", err)
-	}
 
 	// 获取第一页数据以确定总页数
 	firstPage, err := fetchPageWithRetry(1, url, maxRetries)
@@ -103,12 +107,12 @@ func DataSourceRequest() {
 	go storeData(db, dataChan, errorChan, doneChan)
 
 	// 创建任务通道和结果通道
-	taskChan := make(chan int, min(pages-retryPage+1, maxQueueSize))
-	resultChan := make(chan model.PageTask, min(pages-retryPage+1, maxQueueSize))
+	taskChan := make(chan int, min(pages-lastPage+1, maxQueueSize))
+	resultChan := make(chan model.PageTask, min(pages-lastPage+1, maxQueueSize))
 
 	// 启动工作协程
 	var wg sync.WaitGroup
-	workers := min(maxWorkers, pages-retryPage+1)
+	workers := min(maxWorkers, pages-lastPage+1)
 	for i := 0; i < workers; i++ {
 		wg.Add(1)
 		go worker(taskChan, resultChan, &wg, url)
@@ -116,8 +120,7 @@ func DataSourceRequest() {
 
 	// 修改任务分发循环，更新当前页码
 	go func() {
-		for page := retryPage; page <= pages; page++ {
-			retryPage = page // 更新当前页码
+		for page := lastPage; page <= pages; page++ {
 			taskChan <- page
 		}
 		close(taskChan)
@@ -182,13 +185,17 @@ func storeData(db *gorm.DB, dataChan <-chan model.DataModel, errorChan chan<- er
 	count := 0
 
 	for item := range dataChan {
-		address, err := TestParseRequest()
+		address, err := ParseRequest(item.Details)
 		if err != nil {
 			errorChan <- fmt.Errorf("解析数据失败: %v", err.Error())
 			continue
 		}
 		item.ChangeAddress = address
+
 		batch = append(batch, item)
+		//打印 数据
+		log.Println("数据已记录:", item)
+
 		count++
 
 		// 达到批次大小时存储
@@ -311,8 +318,10 @@ func fetchPage(pageNum int, url string) (model.PageResponse, error) {
 	var data []model.DataModel
 	for i, item := range response.Data.Data {
 		data = append(data, model.DataModel{
-			Name:    fmt.Sprintf("记录-%d", (pageNum-1)*response.Data.Meta.Size+i+1),
-			Details: item.Address, // 假设Address是主要数据
+			Name:        fmt.Sprintf("记录-%d", (pageNum-1)*response.Data.Meta.Size+i+1),
+			Details:     item.Address, // 假设Address是主要数据
+			UserId:      item.UserId,
+			CurrentPage: pageNum,
 		})
 	}
 
@@ -336,6 +345,18 @@ func worker(tasks <-chan int, results chan<- model.PageTask, wg *sync.WaitGroup,
 			Err:      err,
 		}
 	}
+}
+
+// 新增函数：从数据库获取最新页码
+func getLastPageFromDB(db *gorm.DB) int {
+	var lastPage int
+	if err := db.Model(&model.DataModel{}).
+		Select("COALESCE(MAX(current_page), 1)").
+		Scan(&lastPage).Error; err != nil {
+		log.Printf("获取最新页码失败，从第一页开始: %v", err)
+		lastPage = 1
+	}
+	return lastPage
 }
 
 // 新增函数：保存当前页码
