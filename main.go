@@ -1,6 +1,7 @@
 package main
 
 //
+//
 //import (
 //	"clickhouse_api_router/api_request"
 //	"clickhouse_api_router/config"
@@ -39,6 +40,6 @@ package main
 //		fmt.Println("AI会话请求失败", err.Error())
 //	}
 //	// 把结果存进全局变量中
-//	config.Appconfig.Api.ConversationId = response.ConversationID
+//	config.Appconfig.Api.ConversationId = response.ConversationId
 //	config.Appconfig.Api.RequestId = response.RequestID
 //}

@@ -14,12 +14,15 @@ func SessionRequest() (response model.ConversationResponse, err error) {
 	data.AppId = config.Appconfig.Api.AppId
 	data.DepartmentId = config.Appconfig.Api.DepartmentId
 	requestBody, _ := json.Marshal(data)
+
 	request, err := NormalRequest(url, requestBody)
 	if err != nil {
 		fmt.Println(err.Error())
 	}
 
 	fmt.Println("会话响应：", string(request))
+	//将响应结果转换为结构体
+	err = json.Unmarshal(request, &response)
 
 	return response, err
 

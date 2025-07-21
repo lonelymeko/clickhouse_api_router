@@ -9,16 +9,18 @@ import (
 
 func ParseRequest(query string) (changeAddress string, err error) {
 	url := "http://25.83.75.207:31001/api/ai_apaas/v1/app/conversation/runs"
+	// 打印全局变量是否存成功
+	fmt.Println("开始取ConversationId:", config.Appconfig.Api.ConversationId, "RequestId:", config.Appconfig.Api.RequestId)
 	var data = model.Parse{
-		AppId:        config.Appconfig.Api.AppId,
-		Conversation: config.Appconfig.Api.ConversationId,
-		Query:        query,
-		Stream:       false,
+		AppId:          config.Appconfig.Api.AppId,
+		ConversationId: config.Appconfig.Api.ConversationId,
+		Query:          query,
+		Stream:         false,
 	}
-	if data.AppId == "" || data.Conversation == "" || data.Query == "" {
+	if data.AppId == "" || data.ConversationId == "" || data.Query == "" {
 		//参数缺失
-		return "Error!", fmt.Errorf("参数缺失：data.AppId:%s, data.Conversation:%s, Query:%s",
-			data.AppId, data.Conversation, data.Query)
+		return "Error!", fmt.Errorf("参数缺失：data.AppId:%s, data.ConversationId:%s, Query:%s",
+			data.AppId, data.ConversationId, data.Query)
 	}
 	requestBody, err := json.Marshal(data)
 	if err != nil {

@@ -46,6 +46,6 @@ func InitConfig() *Config {
 		log.Fatalf("Unable to decode into struct： %v\n", err)
 	}
 	fmt.Println("config.yml文件加载成功")
-	InitDb()
+	//InitDb()
 	return Appconfig
 }

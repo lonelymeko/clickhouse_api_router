@@ -184,7 +184,7 @@ func storeData(db *gorm.DB, dataChan <-chan model.DataModel, errorChan chan<- er
 	count := 0
 
 	for item := range dataChan {
-		address, err := ParseRequest(item.Details)
+		address, err := TestParseRequest()
 		if err != nil {
 			errorChan <- fmt.Errorf("解析数据失败: %v", err.Error())
 			continue
